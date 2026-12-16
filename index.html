@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dinheirinho da Clarinha 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rosa:#e75a9b; --rosa-esc:#c93f80; --rosa-claro:#ffe3ef; --lilas:#a78bfa; --lilas-claro:#f1eaff;
+    --texto:#4a2c3f; --suave:#9b7a8d; --verde:#2fa37a; --verde-claro:#e2f6ee; --vermelho:#e0567a; --vermelho-claro:#fde6ec;
+    --card:#ffffffcc; --borda:#f6d3e3; --sombra:0 8px 24px rgba(231,90,155,.12);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Quicksand',system-ui,sans-serif;color:var(--texto);min-height:100vh;
+    background:linear-gradient(160deg,#fff0f6 0%,#fbe7f3 40%,#f1e8ff 100%) fixed;}
+  .wrap{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+  header{text-align:center;margin-bottom:18px}
+  header h1{font-family:'Dancing Script',cursive;font-size:3rem;margin:0;color:var(--rosa);text-shadow:0 2px 0 #fff}
+  header p{margin:4px 0 0;color:var(--suave);font-weight:500}
+  .tabs{display:flex;gap:8px;justify-content:center;margin:18px 0;flex-wrap:wrap}
+  .tab{border:none;background:#fff;color:var(--texto);padding:10px 18px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;box-shadow:var(--sombra);transition:.2s}
+  .tab.on{background:linear-gradient(135deg,var(--rosa),var(--lilas));color:#fff}
+  .card{background:var(--card);backdrop-filter:blur(6px);border:1px solid var(--borda);border-radius:22px;padding:18px;box-shadow:var(--sombra);margin-bottom:16px}
+  .card h2{margin:0 0 12px;font-size:1.1rem}
+  .hidden{display:none!important}
+  input,select{font:inherit;color:var(--texto);border:2px solid var(--borda);border-radius:14px;padding:11px 14px;background:#fff;outline:none;width:100%;transition:.2s}
+  input:focus,select:focus{border-color:var(--rosa);box-shadow:0 0 0 4px var(--rosa-claro)}
+  .btn{border:none;font:inherit;font-weight:700;border-radius:14px;padding:11px 16px;cursor:pointer;transition:.15s;white-space:nowrap}
+  .btn:active{transform:scale(.97)}
+  .btn-in{background:var(--verde);color:#fff}
+  .btn-out{background:var(--vermelho);color:#fff}
+  .btn-rosa{background:linear-gradient(135deg,var(--rosa),var(--lilas));color:#fff}
+  .btn-leve{background:var(--rosa-claro);color:var(--rosa-esc)}
+  .btn-mini{padding:6px 10px;font-size:.8rem;border-radius:10px}
+  .row{display:flex;gap:8px;align-items:center}
+  .row > input{flex:1}
+  .quick .row{flex-wrap:wrap}
+  .quick input{flex:1 1 260px}
+  .cat-box{background:#fff;border:2px dashed var(--borda);border-radius:18px;padding:12px;margin-bottom:12px}
+  .cat-box .titulo{font-size:.85rem;font-weight:700;color:var(--suave);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--borda);background:#fff;color:var(--texto);border-radius:999px;padding:5px 11px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;transition:.15s}
+  .chip:hover{border-color:var(--rosa)}
+  .chip.on{background:linear-gradient(135deg,var(--rosa),var(--lilas));border-color:transparent;color:#fff}
+  .chip .x{margin-left:2px;opacity:.5;font-size:.75rem}
+  .chip .x:hover{opacity:1}
+  .chip.nova{border-style:dashed;color:var(--rosa-esc)}
+  .nova-cat{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .nova-cat input{width:auto}
+  .nova-cat .emo-in{width:70px;text-align:center;font-size:1.2rem}
+  .nova-cat .nome-in{flex:1 1 160px}
+  .preview{margin-top:10px;font-size:.9rem;color:var(--suave);min-height:1.3em}
+  .preview b{color:var(--texto)}
+  .dica{font-size:.8rem;color:var(--suave);margin-top:6px}
+  .mes-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .mes-nav h2{margin:0;font-size:1.3rem}
+  .seta{background:#fff;border:2px solid var(--borda);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.1rem;color:var(--rosa)}
+  .resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .box{border-radius:18px;padding:14px;text-align:center}
+  .box small{display:block;font-weight:600;font-size:.8rem;opacity:.85}
+  .box strong{display:block;font-size:1.35rem;margin-top:4px}
+  .box em{display:block;font-style:normal;font-size:.75rem;margin-top:4px;opacity:.8}
+  .b-in{background:var(--verde-claro);color:var(--verde)}
+  .b-out{background:var(--vermelho-claro);color:var(--vermelho)}
+  .b-saldo{background:var(--lilas-claro);color:#7c5cd6}
+  .barra{height:10px;border-radius:99px;background:var(--vermelho-claro);overflow:hidden;margin-top:14px}
+  .barra i{display:block;height:100%;background:linear-gradient(90deg,var(--rosa),var(--lilas));border-radius:99px;transition:.4s}
+  .cats{display:flex;flex-direction:column;gap:8px}
+  .cat{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;font-size:.9rem}
+  .cat .bar{height:8px;background:var(--rosa-claro);border-radius:99px;overflow:hidden;margin-top:3px}
+  .cat .bar i{display:block;height:100%;background:var(--rosa)}
+  .dia{font-size:.8rem;font-weight:700;color:var(--suave);margin:14px 0 6px;text-transform:capitalize}
+  .item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff;border-radius:14px;margin-bottom:6px;border:1px solid #fbe4ee}
+  .item .emo{font-size:1.3rem;width:36px;height:36px;display:grid;place-items:center;background:var(--rosa-claro);border-radius:12px;flex-shrink:0}
+  .item .info{flex:1;min-width:0}
+  .item .info div{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .item .info small{color:var(--suave)}
+  .item .val{font-weight:700;white-space:nowrap}
+  .val.in{color:var(--verde)} .val.out{color:var(--vermelho)}
+  .acoes{display:flex;gap:4px}
+  .ico{background:none;border:none;cursor:pointer;font-size:1rem;opacity:.5;padding:4px}
+  .ico:hover{opacity:1}
+  .vazio{text-align:center;color:var(--suave);padding:20px 0}
+  .grande{font-size:2.4rem;font-weight:700;color:var(--rosa);text-align:center;margin:6px 0}
+  .centro{text-align:center;color:var(--suave)}
+  .form-grid{display:grid;grid-template-columns:1.2fr 1fr 1.4fr;gap:8px}
+  .linkbtn{background:none;border:none;color:var(--rosa-esc);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
+  footer{text-align:center;color:var(--suave);font-size:.85rem;margin-top:24px}
+  footer .row{justify-content:center;margin-top:10px;flex-wrap:wrap}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--texto);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;transition:.3s;z-index:99;box-shadow:var(--sombra)}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .modal-bg{position:fixed;inset:0;background:#4a2c3f55;display:grid;place-items:center;z-index:50;padding:16px}
+  .modal{background:#fff;border-radius:22px;padding:20px;width:100%;max-width:400px;display:flex;flex-direction:column;gap:10px}
+  .modal h3{margin:0 0 4px}
+  .heart{position:fixed;pointer-events:none;font-size:1.6rem;animation:sobe 1.6s ease-out forwards;z-index:100}
+  @keyframes sobe{to{transform:translateY(-220px) scale(1.4);opacity:0}}
+  .poof{position:fixed;z-index:100;pointer-events:none;font-weight:700;font-size:1rem;padding:8px 16px;border-radius:999px;background:#fff;box-shadow:0 6px 20px rgba(231,90,155,.25);white-space:nowrap;animation:poof 1.4s cubic-bezier(.2,.8,.3,1) forwards}
+  .poof.in{color:var(--verde);border:2px solid var(--verde-claro)}
+  .poof.out{color:var(--vermelho);border:2px solid var(--vermelho-claro)}
+  @keyframes poof{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+    18%{opacity:1;transform:translate(-50%,-70%) scale(1.1)}
+    32%{transform:translate(-50%,-75%) scale(1)}
+    75%{opacity:1}
+    100%{opacity:0;transform:translate(-50%,-190%) scale(.95)}
+  }
+  .dot{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:99;animation:dot .75s cubic-bezier(.2,.8,.3,1) forwards}
+  @keyframes dot{
+    from{transform:translate(-50%,-50%) scale(1);opacity:1}
+    to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2);opacity:0}
+  }
+  .pulse{animation:pulse .6s ease}
+  @keyframes pulse{40%{transform:scale(1.06)}}
+  .item.novo{animation:novo 1.4s ease}
+  @keyframes novo{
+    0%{opacity:0;transform:translateY(-8px) scale(.97);box-shadow:0 0 0 4px var(--rosa-claro)}
+    30%{opacity:1;transform:none;box-shadow:0 0 0 4px var(--rosa-claro)}
+    100%{box-shadow:0 0 0 0 transparent}
+  }
+  @media (prefers-reduced-motion:reduce){.poof,.dot,.pulse,.item.novo,.heart{animation-duration:.01s!important}}
+  .pago{opacity:.6}
+  details summary{cursor:pointer;color:var(--suave);font-weight:600;margin-top:10px}
+  @media (max-width:600px){
+    header h1{font-size:2.4rem}
+    .resumo{grid-template-columns:1fr 1fr}
+    .b-saldo{grid-column:span 2}
+    .form-grid{grid-template-columns:1fr 1fr}
+    .form-grid .full{grid-column:span 2}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Oi, Clarinha 💕</h1>
+    <p id="saudacao"></p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab on" data-tab="mes">📅 Meu mês</button>
+    <button class="tab" data-tab="cofre">🐷 Cofrinho</button>
+    <button class="tab" data-tab="devem">💌 Quem me deve</button>
+  </nav>
+
+  <!-- ============ MÊS ============ -->
+  <section id="tab-mes">
+    <div class="card quick">
+      <h2>✍️ O que aconteceu?</h2>
+      <div class="cat-box">
+        <div class="titulo"><span>🏷️ Categoria</span><span id="catHint">Se não escolher, eu adivinho 😉</span></div>
+        <div class="chips" id="chips"></div>
+        <div class="nova-cat hidden" id="novaCat">
+          <input class="emo-in" id="ncEmoji" maxlength="4" placeholder="🌟">
+          <input class="nome-in" id="ncNome" placeholder="Nome da categoria. Ex: Viagens">
+          <button class="btn btn-rosa btn-mini" id="ncSalvar">Criar</button>
+          <button class="btn btn-leve btn-mini" id="ncCancelar">Cancelar</button>
+        </div>
+      </div>
+      <div class="row">
+        <input id="txt" placeholder='Ex: "100 reais presente enock" ou "50 cinema na quarta"' autocomplete="off">
+        <button class="btn btn-in" id="bIn">+ Entrou</button>
+        <button class="btn btn-out" id="bOut">− Saiu</button>
+      </div>
+      <div class="preview" id="preview"></div>
+      <div class="dica">Dica: aperte <b>Enter</b> e eu adivinho se entrou ou saiu 😉 — dá pra escrever datas como "ontem", "na sexta", "dia 12" ou "03/12".</div>
+    </div>
+
+    <div class="card">
+      <div class="mes-nav">
+        <button class="seta" id="prev">‹</button>
+        <h2 id="mesTitulo"></h2>
+        <button class="seta" id="next">›</button>
+      </div>
+      <div class="resumo">
+        <div class="box b-in"><small>💚 Entrou</small><strong id="rIn"></strong></div>
+        <div class="box b-out"><small>💸 Saiu</small><strong id="rOut"></strong></div>
+        <div class="box b-saldo"><small>✨ Sobrou</small><strong id="rSaldo"></strong><em id="rGuard"></em></div>
+      </div>
+      <div class="barra" title="Quanto do que entrou já saiu"><i id="barra"></i></div>
+      <div class="dica" id="barraTxt"></div>
+    </div>
+
+    <div class="card" id="catCard">
+      <h2>🎀 Pra onde foi o dinheiro</h2>
+      <div class="cats" id="cats"></div>
+    </div>
+
+    <div class="card">
+      <h2>📝 Lançamentos do mês</h2>
+      <div id="lista"></div>
+    </div>
+  </section>
+
+  <!-- ============ COFRINHO ============ -->
+  <section id="tab-cofre" class="hidden">
+    <div class="card">
+      <h2>🐷 Meu cofrinho</h2>
+      <div class="centro">Tenho guardado</div>
+      <div class="grande" id="cTotal"></div>
+      <div class="centro" id="cMes"></div>
+      <div class="centro" style="margin-top:8px"><button class="linkbtn" id="cDefinir">definir quanto já tenho guardado</button></div>
+    </div>
+    <div class="card">
+      <h2>💰 Guardar ou tirar</h2>
+      <div class="row" style="flex-wrap:wrap">
+        <input id="cValor" type="text" inputmode="decimal" placeholder="Quanto? Ex: 150" style="flex:1 1 120px">
+        <input id="cDesc" placeholder="Obs (opcional)" style="flex:2 1 180px">
+        <input id="cData" type="date" title="Data" style="flex:1 1 140px">
+        <button class="btn btn-rosa" id="cAdd">🐷 Guardei</button>
+        <button class="btn btn-leve" id="cTirar">Tirei</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>📜 Histórico do cofrinho</h2>
+      <div id="cLista"></div>
+    </div>
+  </section>
+
+  <!-- ============ DEVEM ============ -->
+  <section id="tab-devem" class="hidden">
+    <div class="card">
+      <h2>💌 Me devem</h2>
+      <div class="grande" id="dTotal"></div>
+      <div class="centro" id="dQtd"></div>
+    </div>
+    <div class="card">
+      <h2>➕ Anotar quem tá devendo</h2>
+      <div class="form-grid">
+        <input id="dNome" placeholder="Quem? Ex: Enock">
+        <input id="dValor" inputmode="decimal" placeholder="Quanto? Ex: 30">
+        <input id="dDesc" class="full" placeholder="Do quê? Ex: pizza">
+      </div>
+      <button class="btn btn-rosa" id="dAdd" style="margin-top:10px;width:100%">Anotar 📝</button>
+    </div>
+    <div class="card">
+      <h2>⏳ Ainda não pagaram</h2>
+      <div id="dLista"></div>
+      <details id="dPagosBox">
+        <summary>✅ Já me pagaram</summary>
+        <div id="dPagos" style="margin-top:8px"></div>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    Feito com carinho para a Clarinha 💗
+    <div class="row">
+      <button class="btn btn-leve btn-mini" id="exp">⬇️ Salvar backup</button>
+      <button class="btn btn-leve btn-mini" id="imp">⬆️ Restaurar backup</button>
+      <input type="file" id="impFile" accept=".json" class="hidden">
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal-bg hidden" id="modal">
+  <div class="modal">
+    <h3>✏️ Editar lançamento</h3>
+    <input id="eDesc" placeholder="Descrição">
+    <input id="eValor" inputmode="decimal" placeholder="Valor">
+    <input id="eData" type="date">
+    <select id="eCat"></select>
+    <select id="eTipo"><option value="in">💚 Entrou</option><option value="out">💸 Saiu</option></select>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn btn-leve" id="eCancel">Cancelar</button>
+      <button class="btn btn-rosa" id="eSave">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- dados ---------- */
+const KEY = 'clarinha-financas-v1';
+function load(){
+  try{ return Object.assign({tx:[],cofre:[],dividas:[],cats:[]}, JSON.parse(localStorage.getItem(KEY)) || {}); }
+  catch(e){ return {tx:[],cofre:[],dividas:[],cats:[]}; }
+}
+let S = load();
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ console.warn('Não consegui salvar', e); } };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const brl = v => (v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pad = n => String(n).padStart(2,'0');
+const iso = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const fromIso = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d); };
+const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const hoje = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+const mesKey = d => d.getFullYear()+'-'+pad(d.getMonth()+1);
+let view = hoje(); view.setDate(1);
+
+function toNum(str){
+  str = String(str).trim().replace(/^r\$\s*/i,'');
+  if(/,/.test(str)) return parseFloat(str.replace(/\./g,'').replace(',','.'));
+  if(/^\d{1,3}(\.\d{3})+$/.test(str)) return parseFloat(str.replace(/\./g,''));
+  return parseFloat(str);
+}
+
+/* ---------- categorias ---------- */
+const CATS = [
+  {id:'presentes',e:'🎁',n:'Presentes',re:/presente/i},
+  {id:'trabalho',e:'💼',n:'Trabalho',re:/sal[aá]rio|freela|pagamento|trabalho|comiss/i},
+  {id:'mercado',e:'🛒',n:'Mercado',re:/mercado|feira|hortifruti|atacad/i},
+  {id:'comida',e:'🍔',n:'Comida',re:/comida|lanche|ifood|restaurante|pizza|hamb|almo[cç]o|janta|caf[eé]|a[cç]a[ií]|sorvete|doce|padaria|chocolate|sushi|burger/i},
+  {id:'transporte',e:'🚗',n:'Transporte',re:/uber|\b99\b|[oô]nibus|gasolina|combust|metr[oô]|passagem|estacionamento|t[aá]xi|corrida/i},
+  {id:'lazer',e:'🎬',n:'Lazer',re:/cinema|filme|show|festa|\bbar\b|balada|rol[eê]|passeio|ingresso|teatro|viagem|praia/i},
+  {id:'beleza',e:'💅',n:'Beleza',re:/unha|cabelo|sal[aã]o|maquiagem|\bmake\b|skincare|perfume|depila|sobrancelha|cosm[eé]tic|c[ií]lios/i},
+  {id:'roupas',e:'👗',n:'Roupas',re:/roupa|vestido|blusa|cal[cç]a|sapato|t[eê]nis|shein|shopee|saia|biqu[ií]ni|sand[aá]lia|bolsa nova/i},
+  {id:'saude',e:'💊',n:'Saúde',re:/farm[aá]cia|rem[eé]dio|m[eé]dic|consulta|dentista|academia|exame|psic/i},
+  {id:'casa',e:'🏠',n:'Casa',re:/aluguel|\bluz\b|conta de|internet|condom[ií]nio|\bg[aá]s\b|energia/i},
+  {id:'assinaturas',e:'📱',n:'Assinaturas',re:/netflix|spotify|prime|disney|hbo|max\b|celular|plano|icloud|assinatura|youtube/i},
+  {id:'estudos',e:'📚',n:'Estudos',re:/curso|livro|faculdade|escola|material|apostila|aula/i},
+  {id:'pet',e:'🐶',n:'Pet',re:/\bpet\b|ra[cç][aã]o|veterin|cachorr|gat[oa]/i},
+  {id:'pagaram',e:'💖',n:'Me pagaram',re:/me pagou|recebi de/i},
+  {id:'entradas',e:'💰',n:'Outras entradas'},
+  {id:'outros',e:'✨',n:'Outros'},
+];
+const todasCats = () => [...CATS, ...S.cats];
+const catPorId = id => todasCats().find(c => c.id === id);
+function categoria(desc, tipo, catId){
+  const escolhida = catId && catPorId(catId);
+  if(escolhida) return escolhida;
+  for(const c of todasCats()){
+    if(c.re ? c.re.test(desc) : (c.custom && new RegExp('\\b' + c.n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '\\b','i').test(desc))) return c;
+  }
+  return catPorId(tipo==='in' ? 'entradas' : 'outros');
+}
+
+/* ---------- seletor de categorias ---------- */
+let catSel = null;
+function renderChips(){
+  $('chips').innerHTML = todasCats().map(c => `
+    <button class="chip ${catSel===c.id?'on':''}" onclick="escolherCat('${c.id}')" title="${esc(c.n)}">
+      <span>${esc(c.e)}</span>${esc(c.n)}${c.custom?`<span class="x" title="Apagar categoria" onclick="event.stopPropagation();apagarCat('${c.id}')">✕</span>`:''}
+    </button>`).join('') + `<button class="chip nova" onclick="abrirNovaCat()">➕ Nova categoria</button>`;
+  const c = catSel && catPorId(catSel);
+  $('catHint').textContent = c ? `Escolhida: ${c.e} ${c.n}` : 'Se não escolher, eu adivinho 😉';
+  $('eCat').innerHTML = '<option value="">✨ Automática</option>' + todasCats().map(c => `<option value="${c.id}">${esc(c.e)} ${esc(c.n)}</option>`).join('');
+}
+function escolherCat(id){ catSel = catSel === id ? null : id; renderChips(); atualizarPreview(); }
+function abrirNovaCat(){ $('novaCat').classList.remove('hidden'); $('ncEmoji').focus(); }
+function fecharNovaCat(){ $('novaCat').classList.add('hidden'); $('ncEmoji').value=''; $('ncNome').value=''; }
+$('ncCancelar').onclick = fecharNovaCat;
+$('ncSalvar').onclick = () => {
+  const e = $('ncEmoji').value.trim() || '🏷️', n = $('ncNome').value.trim();
+  if(!n){ toast('Dá um nome pra categoria 💭'); return; }
+  if(todasCats().some(c => semAcento(c.n) === semAcento(n))){ toast('Essa categoria já existe 😉'); return; }
+  const c = { id:'c_'+uid(), e, n, custom:true };
+  S.cats.push(c); catSel = c.id; save(); fecharNovaCat(); render(); atualizarPreview();
+  toast(`Categoria ${e} ${n} criada ✨`);
+};
+$('ncNome').addEventListener('keydown', e => { if(e.key==='Enter') $('ncSalvar').click(); });
+function apagarCat(id){
+  const c = catPorId(id); if(!c) return;
+  if(!confirm(`Apagar a categoria ${c.e} ${c.n}? Os lançamentos dela voltam a ser categorizados automaticamente.`)) return;
+  S.cats = S.cats.filter(x => x.id !== id);
+  S.tx.forEach(t => { if(t.cat === id) delete t.cat; });
+  if(catSel === id) catSel = null;
+  save(); render();
+}
+
+/* ---------- interpretar texto ---------- */
+const DIAS = {domingo:0,segunda:1,terca:2,quarta:3,quinta:4,sexta:5,sabado:6};
+const ENTRADA = /\b(recebi|ganhei|sal[aá]rio|presente|pix de|freela|vendi|venda|mesada|reembolso|rendimento|me pagou|me deu|entrou|caiu)\b/i;
+const semAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+function dataPadrao(){
+  const h = hoje();
+  return mesKey(h) === mesKey(view) ? h : new Date(view);
+}
+
+function parse(text, tipoForcado){
+  let s = ' ' + text.trim() + ' ';
+  let tipo = tipoForcado || null, data = null;
+  if(/^\s*\+/.test(s)){ tipo = tipo || 'in'; s = s.replace(/^\s*\+/,' '); }
+  else if(/^\s*-\s*\d/.test(s)){ tipo = tipo || 'out'; s = s.replace(/^\s*-/,' '); }
+
+  const h = hoje();
+  const take = (re, fn) => {
+    if(data) return;
+    const m = s.match(re);
+    if(m){ const d = fn(m); if(d && !isNaN(d)){ data = d; s = s.replace(m[0],' '); } }
+  };
+  take(/\banteontem\b/i, () => addDays(h,-2));
+  take(/\bontem\b/i, () => addDays(h,-1));
+  take(/\bhoje\b/i, () => h);
+  take(/(?:\b(?:n[oa]|em|dia)\s+)?\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/i, m => {
+    let y = m[3] ? +m[3] : h.getFullYear(); if(y < 100) y += 2000;
+    return new Date(y, +m[2]-1, +m[1]);
+  });
+  take(/\b(?:n[oa]\s+)?dia\s+(\d{1,2})\b/i, m => { const b = dataPadrao(); return new Date(b.getFullYear(), b.getMonth(), +m[1]); });
+  take(/(?:\b(?:n[ao]|nessa|nesta|dessa|desta|na [uú]ltima|no [uú]ltimo)\s+)?(domingo|segunda|ter[cç]a|quarta|quinta|sexta|s[aá]bado)(?:[\s-]*feira)?(?![\wÀ-ú])/i, m => {
+    const w = DIAS[semAcento(m[1])];
+    return addDays(h, -((h.getDay() - w + 7) % 7));
+  });
+
+  let valor = null;
+  const NUM = '(\\d{1,3}(?:\\.\\d{3})+(?:,\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?)';
+  const tentativas = [
+    new RegExp('r\\$\\s*' + NUM, 'i'),
+    new RegExp(NUM + '\\s*(?:reais|real|contos?|pilas?|r\\$)(?![\\wÀ-ú])', 'i'),
+    new RegExp('(?:^|\\s)' + NUM + '(?![\\wÀ-ú/])', 'i'),
+  ];
+  for(const re of tentativas){
+    const m = s.match(re);
+    if(m){ valor = toNum(m[1]); s = s.replace(m[0], ' '); break; }
+  }
+
+  let desc = s.replace(/\s+/g,' ').trim();
+  for(let i=0;i<3;i++){
+    desc = desc.replace(/^(de|do|da|com|no|na|em|pra|para|pro|e)\s+/i,'').replace(/\s+(de|do|da|no|na|em|com|e|pra|para)$/i,'').trim();
+  }
+  if(!desc) desc = 'Sem descrição';
+  desc = desc.charAt(0).toUpperCase() + desc.slice(1);
+  if(!tipo) tipo = ENTRADA.test(text) ? 'in' : 'out';
+  return { valor, desc, data: data || dataPadrao(), tipo };
+}
+
+/* ---------- lançamentos ---------- */
+function addTx(tipoForcado){
+  const t = $('txt').value.trim();
+  if(!t) return;
+  const p = parse(t, tipoForcado);
+  if(!p.valor || p.valor <= 0){ toast('Não achei o valor 🥺 Escreve tipo "50 reais cinema"'); return; }
+  const tx = { id:uid(), tipo:p.tipo, valor:p.valor, desc:p.desc, data:iso(p.data) };
+  if(catSel) tx.cat = catSel;
+  S.tx.push(tx);
+  save();
+  $('txt').value = ''; $('preview').innerHTML = ''; catSel = null; renderChips();
+  if(mesKey(p.data) !== mesKey(view)){ view = new Date(p.data.getFullYear(), p.data.getMonth(), 1); }
+  ultimoNovo = tx.id;
+  render();
+  fofura(p.tipo, p.valor, p.tipo==='in' ? $('bIn') : $('bOut'));
+}
+
+function atualizarPreview(){
+  const t = $('txt').value.trim();
+  if(!t){ $('preview').innerHTML = ''; return; }
+  const p = parse(t);
+  const dt = p.data.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'});
+  const c = categoria(p.desc, p.tipo, catSel);
+  $('preview').innerHTML = p.valor
+    ? `Vou anotar: ${p.tipo==='in'?'💚 <b>Entrou</b>':'💸 <b>Saiu</b>'} · <b>${brl(p.valor)}</b> · ${c.e} ${esc(p.desc)} · ${dt}`
+    : 'Escreve o valor também 💭';
+}
+
+/* ---------- render ---------- */
+function render(){
+  renderChips(); renderMes(); renderCofre(); renderDevem();
+}
+
+function renderMes(){
+  const mk = mesKey(view);
+  const tit = view.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  $('mesTitulo').textContent = tit.charAt(0).toUpperCase() + tit.slice(1);
+  const doMes = S.tx.filter(t => t.data.startsWith(mk)).sort((a,b) => b.data.localeCompare(a.data) || 0);
+  const entrou = doMes.filter(t=>t.tipo==='in').reduce((a,t)=>a+t.valor,0);
+  const saiu = doMes.filter(t=>t.tipo==='out').reduce((a,t)=>a+t.valor,0);
+  const guardou = S.cofre.filter(c=>c.data.startsWith(mk) && !c.ajuste).reduce((a,c)=>a+c.valor,0);
+  $('rIn').textContent = brl(entrou);
+  $('rOut').textContent = brl(saiu);
+  $('rSaldo').textContent = brl(entrou - saiu);
+  $('rGuard').textContent = guardou ? `🐷 guardou ${brl(guardou)} · livre ${brl(entrou-saiu-guardou)}` : '';
+  const pct = entrou ? Math.min(100, saiu/entrou*100) : (saiu ? 100 : 0);
+  $('barra').style.width = pct + '%';
+  $('barraTxt').textContent = entrou ? `Você gastou ${Math.round(saiu/entrou*100)}% do que entrou esse mês` : '';
+
+  // categorias
+  const porCat = {};
+  doMes.filter(t=>t.tipo==='out').forEach(t => {
+    const c = categoria(t.desc,'out',t.cat); const k = c.id;
+    porCat[k] = porCat[k] || {e:esc(c.e),n:esc(c.n),v:0}; porCat[k].v += t.valor;
+  });
+  const cats = Object.values(porCat).sort((a,b)=>b.v-a.v);
+  $('catCard').classList.toggle('hidden', !cats.length);
+  const max = cats[0]?.v || 1;
+  $('cats').innerHTML = cats.map(c => `
+    <div class="cat"><span>${c.e}</span>
+      <div><div>${c.n}</div><div class="bar"><i style="width:${c.v/max*100}%"></i></div></div>
+      <b>${brl(c.v)}</b></div>`).join('');
+
+  // lista
+  if(!doMes.length){ $('lista').innerHTML = '<div class="vazio">Nada anotado nesse mês ainda 🌸</div>'; return; }
+  let html = '', ultimo = '';
+  for(const t of doMes){
+    if(t.data !== ultimo){
+      ultimo = t.data;
+      html += `<div class="dia">${fromIso(t.data).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'})}</div>`;
+    }
+    const c = categoria(t.desc, t.tipo, t.cat);
+    html += `<div class="item ${t.id===ultimoNovo?'novo':''}"><div class="emo">${esc(c.e)}</div>
+      <div class="info"><div>${esc(t.desc)}</div><small>${esc(c.n)}</small></div>
+      <div class="val ${t.tipo}">${t.tipo==='in'?'+':'−'} ${brl(t.valor)}</div>
+      <div class="acoes"><button class="ico" title="Editar" onclick="editTx('${t.id}')">✏️</button>
+      <button class="ico" title="Apagar" onclick="delTx('${t.id}')">🗑️</button></div></div>`;
+  }
+  $('lista').innerHTML = html;
+  ultimoNovo = null;
+}
+
+function delTx(id){
+  const t = S.tx.find(x=>x.id===id); if(!t) return;
+  if(!confirm(`Apagar "${t.desc}" (${brl(t.valor)})?`)) return;
+  S.tx = S.tx.filter(x=>x.id!==id);
+  const d = S.dividas.find(d=>d.txId===id); if(d){ d.pago = false; d.txId = null; d.pagoEm = null; }
+  save(); render();
+}
+
+let editando = null;
+function editTx(id){
+  const t = S.tx.find(x=>x.id===id); if(!t) return;
+  editando = id;
+  $('eDesc').value = t.desc; $('eValor').value = String(t.valor).replace('.',',');
+  $('eData').value = t.data; $('eTipo').value = t.tipo; $('eCat').value = t.cat || '';
+  $('modal').classList.remove('hidden');
+}
+$('eCancel').onclick = () => $('modal').classList.add('hidden');
+$('modal').onclick = e => { if(e.target.id==='modal') $('modal').classList.add('hidden'); };
+$('eSave').onclick = () => {
+  const t = S.tx.find(x=>x.id===editando); if(!t) return;
+  const v = toNum($('eValor').value);
+  if(!v || v<=0){ toast('Valor inválido 🥺'); return; }
+  t.desc = $('eDesc').value.trim() || 'Sem descrição'; t.valor = v;
+  t.data = $('eData').value || t.data; t.tipo = $('eTipo').value;
+  if($('eCat').value) t.cat = $('eCat').value; else delete t.cat;
+  save(); $('modal').classList.add('hidden'); render(); toast('Atualizado ✨');
+};
+
+/* ---------- cofrinho ---------- */
+function renderCofre(){
+  const total = S.cofre.reduce((a,c)=>a+c.valor,0);
+  const mk = mesKey(hoje());
+  const mes = S.cofre.filter(c=>c.data.startsWith(mk) && !c.ajuste).reduce((a,c)=>a+c.valor,0);
+  $('cTotal').textContent = brl(total);
+  $('cMes').textContent = mes > 0 ? `🌷 Esse mês você já guardou ${brl(mes)}!` : mes < 0 ? `Esse mês saiu ${brl(-mes)} do cofrinho` : 'Ainda não guardou nada esse mês';
+  const lista = [...S.cofre].sort((a,b)=>b.data.localeCompare(a.data));
+  $('cLista').innerHTML = lista.length ? lista.map(c => `
+    <div class="item"><div class="emo">${c.ajuste?'📌':c.valor>=0?'🐷':'💸'}</div>
+      <div class="info"><div>${esc(c.desc)}</div><small>${fromIso(c.data).toLocaleDateString('pt-BR')}</small></div>
+      <div class="val ${c.valor>=0?'in':'out'}">${c.valor>=0?'+':'−'} ${brl(Math.abs(c.valor))}</div>
+      <div class="acoes"><button class="ico" title="Apagar" onclick="delCofre('${c.id}')">🗑️</button></div></div>`).join('')
+    : '<div class="vazio">Seu cofrinho tá esperando a primeira moedinha 🪙</div>';
+}
+function movCofre(sinal){
+  const v = toNum($('cValor').value);
+  if(!v || v<=0){ toast('Coloca um valor 💭'); return; }
+  S.cofre.push({ id:uid(), valor: sinal*v, desc: $('cDesc').value.trim() || (sinal>0?'Guardei':'Tirei do cofrinho'), data: $('cData').value || iso(hoje()) });
+  save(); $('cValor').value=''; $('cDesc').value=''; $('cData').value = iso(hoje()); render();
+  toast(sinal>0 ? `🐷 ${brl(v)} guardado! Orgulho!` : `${brl(v)} saiu do cofrinho`);
+  if(sinal>0) hearts();
+}
+$('cAdd').onclick = () => movCofre(1);
+$('cTirar').onclick = () => movCofre(-1);
+$('cDefinir').onclick = () => {
+  const atual = S.cofre.reduce((a,c)=>a+c.valor,0);
+  const r = prompt('Quanto você tem guardado no total agora?', String(atual).replace('.',','));
+  if(r===null) return;
+  const v = toNum(r);
+  if(isNaN(v) || v<0){ toast('Valor inválido 🥺'); return; }
+  const dif = Math.round((v - atual)*100)/100;
+  if(!dif) return;
+  S.cofre.push({ id:uid(), valor:dif, desc: S.cofre.length ? 'Ajuste do total' : 'Já tinha guardado', data: iso(hoje()), ajuste:true });
+  save(); render(); toast('Cofrinho atualizado 🐷');
+};
+function delCofre(id){
+  if(!confirm('Apagar esse registro do cofrinho?')) return;
+  S.cofre = S.cofre.filter(c=>c.id!==id); save(); render();
+}
+
+/* ---------- quem me deve ---------- */
+function renderDevem(){
+  const pend = S.dividas.filter(d=>!d.pago);
+  const pagos = S.dividas.filter(d=>d.pago).sort((a,b)=>(b.pagoEm||'').localeCompare(a.pagoEm||''));
+  $('dTotal').textContent = brl(pend.reduce((a,d)=>a+d.valor,0));
+  $('dQtd').textContent = pend.length ? `${pend.length} ${pend.length===1?'pessoa/conta pendente':'contas pendentes'}` : 'Ninguém te devendo 🎉';
+  $('dLista').innerHTML = pend.length ? pend.map(d => `
+    <div class="item"><div class="emo">💌</div>
+      <div class="info"><div>${esc(d.nome)}</div><small>${esc(d.desc||'')} · desde ${fromIso(d.data).toLocaleDateString('pt-BR')}</small></div>
+      <div class="val">${brl(d.valor)}</div>
+      <button class="btn btn-in btn-mini" onclick="recebi('${d.id}')">Recebi 💖</button>
+      <div class="acoes"><button class="ico" title="Apagar" onclick="delDivida('${d.id}')">🗑️</button></div></div>`).join('')
+    : '<div class="vazio">Tudo certinho por aqui ✨</div>';
+  $('dPagosBox').classList.toggle('hidden', !pagos.length);
+  $('dPagos').innerHTML = pagos.map(d => `
+    <div class="item pago"><div class="emo">✅</div>
+      <div class="info"><div>${esc(d.nome)}</div><small>${esc(d.desc||'')} · pago em ${d.pagoEm?fromIso(d.pagoEm).toLocaleDateString('pt-BR'):''}</small></div>
+      <div class="val in">${brl(d.valor)}</div>
+      <button class="btn btn-leve btn-mini" onclick="desfazer('${d.id}')">Desfazer</button>
+      <div class="acoes"><button class="ico" title="Apagar" onclick="delDivida('${d.id}')">🗑️</button></div></div>`).join('');
+}
+$('dAdd').onclick = () => {
+  const nome = $('dNome').value.trim(), v = toNum($('dValor').value), desc = $('dDesc').value.trim();
+  if(!nome){ toast('Quem tá devendo? 🤔'); return; }
+  if(!v || v<=0){ toast('Quanto essa pessoa deve? 💭'); return; }
+  S.dividas.push({ id:uid(), nome, valor:v, desc, data:iso(hoje()), pago:false });
+  save(); ['dNome','dValor','dDesc'].forEach(i=>$(i).value=''); render(); toast('Anotado 📝');
+};
+function recebi(id){
+  const d = S.dividas.find(x=>x.id===id); if(!d) return;
+  const tx = { id:uid(), tipo:'in', valor:d.valor, desc:`${d.nome} me pagou${d.desc?' – '+d.desc:''}`, data:iso(hoje()), cat:'pagaram' };
+  S.tx.push(tx);
+  d.pago = true; d.pagoEm = tx.data; d.txId = tx.id;
+  ultimoNovo = tx.id;
+  save(); render(); fofura('in', d.valor, event && event.target); toast(`💖 ${brl(d.valor)} entrou no seu saldo!`);
+}
+function desfazer(id){
+  const d = S.dividas.find(x=>x.id===id); if(!d) return;
+  S.tx = S.tx.filter(t=>t.id!==d.txId);
+  d.pago = false; d.pagoEm = null; d.txId = null;
+  save(); render(); toast('Voltou pra lista de pendentes');
+}
+function delDivida(id){
+  const d = S.dividas.find(x=>x.id===id); if(!d) return;
+  if(!confirm(`Apagar a anotação de ${d.nome}? (Se já foi paga, a entrada no saldo continua.)`)) return;
+  S.dividas = S.dividas.filter(x=>x.id!==id); save(); render();
+}
+
+/* ---------- extras ---------- */
+let toastT;
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+let ultimoNovo = null;
+function fofura(tipo, valor, origem){
+  let x = innerWidth/2, y = innerHeight*0.6;
+  if(origem && origem.getBoundingClientRect){
+    const r = origem.getBoundingClientRect();
+    if(r.width){ x = r.left + r.width/2; y = r.top + r.height/2; }
+  }
+  x = Math.min(Math.max(x, 110), innerWidth - 110);
+  const p = document.createElement('div');
+  p.className = 'poof ' + tipo;
+  p.textContent = (tipo==='in' ? '💚 +' : '🌸 −') + brl(valor).replace(/\s/g,' ');
+  p.style.left = x + 'px'; p.style.top = y + 'px';
+  document.body.appendChild(p); setTimeout(()=>p.remove(), 1500);
+  const cores = tipo==='in' ? ['#2fa37a','#8fd9b6','#f7b6d2','#c9b6ff'] : ['#e75a9b','#f7b6d2','#c9b6ff','#ffd3a8'];
+  for(let i=0;i<8;i++){
+    const d = document.createElement('div'); d.className = 'dot';
+    const ang = (Math.PI*2/8)*i + Math.random()*.4, dist = 34 + Math.random()*22;
+    d.style.left = x + 'px'; d.style.top = y + 'px';
+    d.style.background = cores[i % cores.length];
+    d.style.setProperty('--dx', Math.cos(ang)*dist + 'px');
+    d.style.setProperty('--dy', Math.sin(ang)*dist + 'px');
+    document.body.appendChild(d); setTimeout(()=>d.remove(), 800);
+  }
+  const box = $(tipo==='in' ? 'rIn' : 'rOut').parentElement;
+  box.classList.remove('pulse'); void box.offsetWidth; box.classList.add('pulse');
+}
+function hearts(){
+  const em = ['💖','💕','💗','🌸','✨'];
+  for(let i=0;i<10;i++){
+    const h = document.createElement('div'); h.className = 'heart';
+    h.textContent = em[i%em.length];
+    h.style.left = (20 + Math.random()*60) + 'vw';
+    h.style.top = (60 + Math.random()*30) + 'vh';
+    h.style.animationDelay = (Math.random()*0.4) + 's';
+    document.body.appendChild(h); setTimeout(()=>h.remove(), 2200);
+  }
+}
+
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x===b));
+  ['mes','cofre','devem'].forEach(t => $('tab-'+t).classList.toggle('hidden', t!==b.dataset.tab));
+});
+$('txt').addEventListener('input', atualizarPreview);
+$('txt').addEventListener('keydown', e => { if(e.key==='Enter') addTx(); });
+$('bIn').onclick = () => addTx('in');
+$('bOut').onclick = () => addTx('out');
+$('prev').onclick = () => { view = new Date(view.getFullYear(), view.getMonth()-1, 1); renderMes(); };
+$('next').onclick = () => { view = new Date(view.getFullYear(), view.getMonth()+1, 1); renderMes(); };
+
+$('exp').onclick = () => {
+  const blob = new Blob([JSON.stringify(S,null,2)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `backup-clarinha-${iso(hoje())}.json`; a.click();
+  toast('Backup salvo 💾');
+};
+$('imp').onclick = () => $('impFile').click();
+$('impFile').onchange = e => {
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const d = JSON.parse(r.result);
+      if(!Array.isArray(d.tx)) throw 0;
+      if(!confirm('Isso vai substituir os dados atuais pelos do backup. Continuar?')) return;
+      S = Object.assign({tx:[],cofre:[],dividas:[],cats:[]}, d); save(); render(); toast('Backup restaurado ✨');
+    }catch(err){ toast('Esse arquivo não parece um backup 🥺'); }
+  };
+  r.readAsText(f); e.target.value = '';
+};
+
+(function(){
+  const h = new Date().getHours();
+  const s = h<12 ? 'Bom dia' : h<18 ? 'Boa tarde' : 'Boa noite';
+  $('saudacao').textContent = `${s}! Vamos cuidar do seu dinheirinho? 🌷`;
+})();
+$('cData').value = iso(hoje());
+render();
+</script>
+</body>
+</html>
